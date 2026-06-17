@@ -1,10 +1,9 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SetUp Password </title>
-  <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgu_EbB69kzEOFcCHDgvQZObh43Q6Q6kpt_aUOoHI_L5y9I8elULeWuKl89zDQKuJFTcY3M_SHWYevzonb06bnNBDIEYWbAZSS3mBNsUTwMxRW2HCpM7fryALmjZLSlJpFk9sQ1POTpYRBd3IE_T3Pd5QjwAhzSv-SZz1a_JK5IwZLpoPhHMa_vw6r939JY/s320/Untitled_design__2_-removebg-preview%20(1).png" />
+  <title>SetUp Password</title>
   <style>
     html, body {
       margin: 0;
@@ -30,11 +29,20 @@
 </head>
 <body>
   <div class="iframe-container">
-    <iframe
-      id="app"
-      src="https://script.google.com/macros/s/AKfycbwpmyPlUqqrULlUoFVuJYz7OGfwD3d2qtSh3CBwWXd8LwrJl1vq1LEM4so09FI8XOqB5g/exec?page=SetupPassword "
-      scrolling="yes">
-    </iframe>
+    <iframe id="app" scrolling="yes"></iframe>
   </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get('token') || '';
+      const gasBase = 'https://script.google.com/macros/s/AKfycbwpmyPlUqqrULlUoFVuJYz7OGfwD3d2qtSh3CBwWXd8LwrJl1vq1LEM4so09FI8XOqB5g/exec?page=SetupPassword';
+      const iframeUrl = token
+        ? gasBase + '&token=' + encodeURIComponent(token)
+        : gasBase;
+
+      document.getElementById('app').src = iframeUrl;
+    })();
+  </script>
 </body>
 </html>
